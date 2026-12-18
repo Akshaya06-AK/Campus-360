@@ -95,6 +95,36 @@ export function CampusProvider({ children }) {
   });
 
   const [toast, setToast] = useState("");
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+
+  useEffect(() => {
+    function handleBeforeInstall(e) {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    }
+    function handleInstalled() {
+      setDeferredPrompt(null);
+      notify("Campus360 app installed!");
+    }
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+    window.addEventListener("appinstalled", handleInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+      window.removeEventListener("appinstalled", handleInstalled);
+    };
+  }, []);
+
+  async function installApp() {
+    if (!deferredPrompt) return false;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === "accepted") {
+      setDeferredPrompt(null);
+      notify("Installing Campus360...");
+      return true;
+    }
+    return false;
+  }
 
   useEffect(() => {
     writeJSON(STORAGE_KEYS.users, users);
@@ -620,6 +650,8 @@ export function CampusProvider({ children }) {
         saveCgpaSubjects,
         saveCgpaToProfile,
         resetDemoData,
+        canInstall: Boolean(deferredPrompt),
+        installApp,
       }}
     >
       {children}

@@ -17,6 +17,7 @@ import {
   Search,
   Send,
   Settings,
+  Smartphone,
   Sparkles,
   Sun,
   User,
@@ -40,7 +41,7 @@ export const navItems = [
 ];
 
 export function Sidebar({ active, setActive, open, setOpen }) {
-  const { currentUser, logout } = useCampus();
+  const { currentUser, logout, canInstall, installApp } = useCampus();
 
   return (
     <>
@@ -113,6 +114,17 @@ export function Sidebar({ active, setActive, open, setOpen }) {
               </p>
             </div>
           </div>
+
+          {canInstall && (
+            <button
+              type="button"
+              onClick={() => installApp()}
+              className="mb-2 flex w-full cursor-pointer items-center gap-3 rounded-2xl bg-indigo-50 px-4 py-2.5 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-cyan-300 dark:hover:bg-indigo-950"
+            >
+              <Smartphone size={19} />
+              Install App
+            </button>
+          )}
 
           <button
             type="button"

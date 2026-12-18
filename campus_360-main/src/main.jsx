@@ -3,6 +3,14 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./styles/index.css";
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {
+      // ignore registration errors on unsupported origins
+    });
+  });
+}
+
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
