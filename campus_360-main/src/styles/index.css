@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f8fafc;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.bg-soft {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(79, 70, 229, .16), transparent 32%),
+    radial-gradient(circle at 88% 6%, rgba(6, 182, 212, .14), transparent 28%),
+    radial-gradient(circle at 75% 90%, rgba(245, 158, 11, .13), transparent 30%),
+    #f8fafc;
+}
+
+.dark .bg-soft {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(99, 102, 241, .22), transparent 32%),
+    radial-gradient(circle at 88% 6%, rgba(34, 211, 238, .16), transparent 28%),
+    radial-gradient(circle at 75% 90%, rgba(245, 158, 11, .10), transparent 30%),
+    #020617;
+}
+
+.glass {
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid rgba(226, 232, 240, .85);
+  backdrop-filter: blur(18px);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, .78);
+  border: 1px solid rgba(148, 163, 184, .20);
+}
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple:active::after {
+  content: "";
+  position: absolute;
+  inset: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .45);
+  transform: translate(-50%, -50%);
+  animation: ripple .55s ease-out;
+}
+
+@keyframes ripple {
+  to {
+    width: 240px;
+    height: 240px;
+    opacity: 0;
+  }
+}
+
+.card-hover {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 24px 55px rgba(79, 70, 229, .18);
+}
